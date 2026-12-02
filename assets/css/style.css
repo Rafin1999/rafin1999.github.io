@@ -114,11 +114,12 @@ p{ margin:0 0 1rem; max-width:var(--measure); }
   padding-left:1rem; border-left:2px solid var(--brass);
 }
 .hero__name{
-  font-size:clamp(3.1rem, 12vw, 8.2rem);
+  font-size:clamp(1.75rem, 5.2vw, 4.25rem);
   font-weight:700;
-  letter-spacing:-0.035em;
-  font-variation-settings:"opsz" 144;
-  margin:0 0 1.8rem;
+  letter-spacing:-0.025em;
+  font-variation-settings:"opsz" 72;
+  margin:0 0 1.5rem;
+  white-space:nowrap;
 }
 .hero__lede{
   font-family:var(--serif);
