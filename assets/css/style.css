@@ -1,18 +1,18 @@
 /* ============================================================
    Nafiz Imtiaz Rafin — personal site
-   Palette: stone / ink / pine / brass
+   Palette: white / ink / pine / brass
    ============================================================ */
 
 :root{
-  --stone:   #F0F2EF;
-  --stone-2: #E4E8E2;
-  --paper:   #FAFBF9;
-  --ink:     #14201C;
-  --slate:   #5C6B65;
+  --stone:   #FFFFFF;
+  --stone-2: #F3F4F2;
+  --paper:   #FFFFFF;
+  --ink:     #141A17;
+  --slate:   #4C5953;
   --pine:    #0E5A4E;
   --pine-lo: #0B463D;
-  --brass:   #A8762A;
-  --rule:    #CCD4CD;
+  --brass:   #9A6A20;
+  --rule:    #D8DEDA;
 
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans:  "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -61,8 +61,9 @@ p{ margin:0 0 1rem; max-width:var(--measure); }
   display:flex; flex-wrap:wrap; gap:.5rem 1.5rem;
   align-items:baseline; justify-content:space-between;
   padding:.85rem var(--gutter);
-  background:color-mix(in srgb, var(--stone) 88%, transparent);
+  background:rgba(255,255,255,.9);
   backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
 }
 .topbar__name{
@@ -80,6 +81,32 @@ p{ margin:0 0 1rem; max-width:var(--measure); }
 .hero{
   max-width:var(--shell); margin:0 auto;
   padding:clamp(3.5rem,9vw,7.5rem) var(--gutter) clamp(3rem,6vw,5rem);
+}
+.hero__inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(2rem,5vw,4.5rem);
+  align-items:center;
+}
+.hero__portrait{
+  margin:0;
+  width:clamp(13rem,22vw,19rem);
+  aspect-ratio:1 / 1;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--stone-2);
+  box-shadow:0 1px 0 var(--rule), 0 24px 48px -28px rgba(20,26,23,.28);
+}
+.hero__portrait img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+@media (max-width:52rem){
+  .hero__inner{ grid-template-columns:1fr; gap:2rem; }
+  .hero__portrait{
+    width:min(14rem,55vw);
+    order:-1;
+    justify-self:start;
+  }
 }
 .hero__role{
   font-size:.875rem; color:var(--slate); font-weight:500;
@@ -213,6 +240,9 @@ p{ margin:0 0 1rem; max-width:var(--measure); }
 }
 .refs li:hover{ border-left-color:var(--brass); }
 
+/* keep the stone-2 refs tint visible on pure white */
+.refs li{ border-left-color:var(--rule); }
+
 /* ───────── footer ───────── */
 .foot{
   max-width:var(--shell); margin:0 auto;
@@ -232,12 +262,4 @@ p{ margin:0 0 1rem; max-width:var(--measure); }
   .topbar{ position:static; }
 }
 
-/* ───────── dark mode ───────── */
-@media (prefers-color-scheme:dark){
-  :root{
-    --stone:#131A17; --stone-2:#1E2823; --paper:#F2F5F1;
-    --ink:#E8EDE8; --slate:#9AA8A1; --pine:#63C3AC; --pine-lo:#8AD8C4;
-    --brass:#D3A24F; --rule:#2B3733;
-  }
-  .filter.is-on{ color:#0E1714; }
-}
+/* Light-only palette: keep the white background in every system theme. */
